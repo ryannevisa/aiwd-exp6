@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Registration</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        .error {
+            color: red;
+        }
+
+        .success {
+            color: green;
+        }
+
+        input {
+            display: block;
+            margin-bottom: 10px;
+            padding: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Register for Event</h2>
+
+<form id="regForm">
+
+    <input type="text" id="name" placeholder="Participant Name">
+    <span class="error" id="nameErr"></span>
+
+    <input type="text" id="email" placeholder="Email">
+    <span class="error" id="emailErr"></span>
+
+    <input type="text" id="event" readonly>
+    <span class="error" id="eventErr"></span>
+
+    <input type="text" id="mobile" placeholder="Mobile Number">
+    <span class="error" id="mobileErr"></span>
+
+    <button type="button" id="submitBtn">Submit</button>
+    <button type="reset" id="resetBtn">Reset</button>
+
+</form>
+
+<p id="message"></p>
+
+<script>
+$(document).ready(function () {
+
+    // Get event name from URL
+    const params = new URLSearchParams(window.location.search);
+    const eventName = params.get("event");
+    $("#event").val(eventName);
+
+    $("#submitBtn").click(function () {
+
+        let name = $("#name").val();
+        let email = $("#email").val();
+        let event = $("#event").val();
+        let mobile = $("#mobile").val();
+
+        let isValid = true;
+
+        $(".error").text("");
+        $("input").css("border", "");
+
+        // Name validation
+        if (name === "") {
+            $("#nameErr").text("Name required");
+            $("#name").css("border", "2px solid red");
+            isValid = false;
+        }
+
+        // Email validation
+        let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if (email === "" || !emailPattern.test(email)) {
+            $("#emailErr").text("Invalid email");
+            $("#email").css("border", "2px solid red");
+            isValid = false;
+        }
+
+        // Event validation
+        if (event === "") {
+            $("#eventErr").text("Event missing");
+            $("#event").css("border", "2px solid red");
+            isValid = false;
+        }
+
+        // Mobile validation
+        let mobilePattern = /^[0-9]{10,}$/;
+        if (mobile === "" || !mobilePattern.test(mobile)) {
+            $("#mobileErr").text("Invalid mobile number");
+            $("#mobile").css("border", "2px solid red");
+            isValid = false;
+        }
+
+        // Success
+        if (isValid) {
+            $("#message")
+                .text("Registration Successful for " + name)
+                .removeClass("error")
+                .addClass("success");
+
+            $("#submitBtn")
+                .prop("disabled", true)
+                .text("Registered");
+        }
+
+    });
+
+    // Reset
+    $("#resetBtn").click(function () {
+        $(".error").text("");
+        $("#message").text("");
+        $("input").css("border", "");
+        $("#submitBtn").prop("disabled", false).text("Submit");
+    });
+
+});
+</script>
+
+</body>
+</html>
