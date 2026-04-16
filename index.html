@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Management</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        .event {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 15px;
+        }
+
+        .details {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .highlight {
+            background-color: #e6f7ff;
+        }
+
+        .titleHighlight {
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Events</h2>
+
+<div class="event">
+    <h3>Tech Conference</h3>
+    <p>Date: May 10, 2026</p>
+
+    <button class="toggleBtn">Show Details</button>
+
+    <div class="details">
+        <p>Location: Chennai</p>
+        <button class="registerBtn">Register</button>
+    </div>
+</div>
+
+<div class="event">
+    <h3>AI Workshop</h3>
+    <p>Date: June 5, 2026</p>
+
+    <button class="toggleBtn">Show Details</button>
+
+    <div class="details">
+        <p>Location: Bangalore</p>
+        <button class="registerBtn">Register</button>
+    </div>
+</div>
+
+<div class="event">
+    <h3>Hackathon</h3>
+    <p>Date: July 20, 2026</p>
+
+    <button class="toggleBtn">Show Details</button>
+
+    <div class="details">
+        <p>Location: Hyderabad</p>
+        <button class="registerBtn">Register</button>
+    </div>
+</div>
+
+<script>
+$(document).ready(function () {
+
+    $(".toggleBtn").click(function () {
+
+        let eventDiv = $(this).parent();
+
+        // Slide toggle details
+        eventDiv.find(".details").slideToggle();
+
+        // Toggle button text
+        let btn = $(this);
+        btn.text(btn.text() === "Show Details" ? "Hide Details" : "Show Details");
+
+        // Highlight selected event
+        $(".event").removeClass("highlight");
+        eventDiv.addClass("highlight");
+
+        // Highlight h3 using traversing
+        $(".event h3").removeClass("titleHighlight");
+        eventDiv.find("h3").addClass("titleHighlight");
+
+        // Get title and show alert
+        let title = eventDiv.find("h3").text();
+        alert("Event Selected: " + title);
+    });
+
+    $(".registerBtn").click(function () {
+        let eventName = $(this).closest(".event").find("h3").text();
+
+        // Redirect with data
+        window.location.href = "register.html?event=" + encodeURIComponent(eventName);
+    });
+
+});
+</script>
+
+</body>
+</html>
